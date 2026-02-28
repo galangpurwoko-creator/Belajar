@@ -1,0 +1,750 @@
+/* ============================= */
+/* RESET */
+/* ============================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================= */
+/* BODY */
+/* ============================= */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(132deg, #000000,hsl(246deg 84% 64%),#e60073, #0000ff, hsl(327deg 100% 57%),#ffffff);
+    background-size: 400% 400%;
+    animation: BackgroundGradient 15s ease infinite;
+    color: white;
+    line-height: 1.6;
+    padding-top: 80px; /* agar tidak ketutup navbar */
+}
+
+@keyframes BackgroundGradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* ============================= */
+/* NAVBAR                        */
+/* ============================= */
+
+.navbar {
+    width: 100%;
+    height: 80px;
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: fixed;   /* supaya tetap di atas */
+    top: 0;
+    left: 0;
+    z-index: 9999;     /* lebih tinggi dari semua */
+    backdrop-filter: blur(50px);     /* efek modern */
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 6px;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+/* hover background */
+.nav-menu li a:hover {
+    background: #6D60DD;
+}
+
+/* underline animation */
+.nav-menu li a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -5px;
+    width: 0%;
+    height: 3px;
+    background-color: #4facfe;
+    transition: 0.3s ease;
+}
+
+.nav-menu li a:hover::after,
+.nav-menu li a.active::after {
+    width: 100%;
+}
+
+/* ============================= */
+/* Content */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap");
+
+:root {
+  --bg: #000000;
+  --clr-1: #00c2ff;
+  --clr-2: #33ff8c;
+  --clr-3: #ffc640;
+  --clr-4: #e54cff;
+
+  --blur: 1rem;
+  --fs: clamp(3rem, 8vw, 7rem);
+  --ls: clamp(-1.75px, -0.25vw, -3.5px);
+}
+
+.body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg);
+  color: #fff;
+  font-family: "Inter", "DM Sans", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: var(--fs);
+  font-weight: 800;
+  letter-spacing: var(--ls);
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  margin: 0;
+}
+
+.aurora {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  mix-blend-mode: darken;
+  pointer-events: none;
+}
+
+.aurora__item {
+  overflow: hidden;
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  background-color: var(--clr-1);
+  border-radius: 37% 29% 27% 27% / 28% 25% 41% 37%;
+  filter: blur(var(--blur));
+  mix-blend-mode: overlay;
+}
+
+.aurora__item:nth-of-type(1) {
+  top: -50%;
+  animation: aurora-border 6s ease-in-out infinite,
+    aurora-1 12s ease-in-out infinite alternate;
+}
+
+.aurora__item:nth-of-type(2) {
+  background-color: var(--clr-3);
+  right: 0;
+  top: 0;
+  animation: aurora-border 6s ease-in-out infinite,
+    aurora-2 12s ease-in-out infinite alternate;
+}
+
+.aurora__item:nth-of-type(3) {
+  background-color: var(--clr-2);
+  left: 0;
+  bottom: 0;
+  animation: aurora-border 6s ease-in-out infinite,
+    aurora-3 8s ease-in-out infinite alternate;
+}
+
+.aurora__item:nth-of-type(4) {
+  background-color: var(--clr-4);
+  right: 0;
+  bottom: -50%;
+  animation: aurora-border 6s ease-in-out infinite,
+    aurora-4 24s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-1 {
+  0% {
+    top: 0;
+    right: 0;
+  }
+
+  50% {
+    top: 100%;
+    right: 75%;
+  }
+
+  75% {
+    top: 100%;
+    right: 25%;
+  }
+
+  100% {
+    top: 0;
+    right: 0;
+  }
+}
+
+@keyframes aurora-2 {
+  0% {
+    top: -50%;
+    left: 0%;
+  }
+
+  60% {
+    top: 100%;
+    left: 75%;
+  }
+
+  85% {
+    top: 100%;
+    left: 25%;
+  }
+
+  100% {
+    top: -50%;
+    left: 0%;
+  }
+}
+
+@keyframes aurora-3 {
+  0% {
+    bottom: 0;
+    left: 0;
+  }
+
+  40% {
+    bottom: 100%;
+    left: 75%;
+  }
+
+  65% {
+    bottom: 40%;
+    left: 50%;
+  }
+
+  100% {
+    bottom: 0;
+    left: 0;
+  }
+}
+
+@keyframes aurora-4 {
+  0% {
+    bottom: -50%;
+    right: 0;
+  }
+
+  50% {
+    bottom: 0%;
+    right: 40%;
+  }
+
+  90% {
+    bottom: 50%;
+    right: 25%;
+  }
+
+  100% {
+    bottom: -50%;
+    right: 0;
+  }
+}
+
+@keyframes aurora-border {
+  0% {
+    border-radius: 37% 29% 27% 27% / 28% 25% 41% 37%;
+  }
+
+  25% {
+    border-radius: 47% 29% 39% 49% / 61% 19% 66% 26%;
+  }
+
+  50% {
+    border-radius: 57% 23% 47% 72% / 63% 17% 66% 33%;
+  }
+
+  75% {
+    border-radius: 28% 49% 29% 100% / 93% 20% 64% 25%;
+  }
+
+  100% {
+    border-radius: 37% 29% 27% 27% / 28% 25% 41% 37%;
+  }
+}
+
+/* ============================= */
+/* SECTION GLOBAL */
+/* ============================= */
+
+section {
+    width: 100%;
+    max-width: 1100px;
+    margin: 120px auto;
+    padding: 0 20px;
+}
+
+/* ============================= */
+/* PERKENALAN */
+/* ============================= */
+
+.perkenalan {
+    text-align: center;
+}
+
+.perkenalan h1 {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    padding: 40px;
+    border-radius: 70px;
+    backdrop-filter: blur(10px);
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+.perkenalan p {
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #6D60DD;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: #4facfe;
+    transform: translateY(-3px);
+}
+
+/* ============================= */
+/* SECTION SAYA */
+/* ============================= */
+
+.saya {
+    text-align: center;
+}
+
+.saya h2 {
+    margin-bottom: 20px;
+}
+
+.saya p {
+    max-width: 800px;
+    margin: auto;
+}
+
+/* ============================= */
+/* PEMAHAMAN */
+/* ============================= */
+
+.pemahaman {
+    text-align: center;
+}
+
+.pemahaman h2 {
+    margin-bottom: 40px;
+}
+
+.pengertian {
+    background: white;
+    color: black;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.pengertian:hover {
+    transform: translateY(-5px);
+}
+
+.pengertian h3 {
+    margin-bottom: 15px;
+    color: #6D60DD;
+}
+
+/* ============================= */
+/* VISI */
+/* ============================= */
+
+.visi {
+    text-align: center;
+}
+
+.visi h2 {
+    margin-bottom: 20px;
+}
+
+.visi p {
+    max-width: 800px;
+    margin: auto;
+}
+
+.hobi {
+  text-align: left;
+}
+
+.hobi h1 {
+  margin-bottom: 20px;
+  text-decoration: underline;
+}
+
+.hobi p {
+  max-width: 750px auto;
+  margin-bottom: 15px;
+}
+
+.video-hobi {
+    display: block;
+    margin: 40px auto;
+    width: 100%;
+    max-width: 650px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: 
+        0 0 30px rgba(109,96,221,0.5),
+        0 20px 60px rgba(0,0,0,0.5);
+    transition: 0.5s ease;
+}
+
+.video-hobi:hover {
+    transform: scale(1.03);
+}
+
+/* ============================= */
+/* ANIMASI SCROLL */
+/* ============================= */
+
+.hidden {
+    opacity: 0;
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.blur-in {
+    filter: blur(20px);
+}
+
+.blur-in.show {
+    opacity: 1;
+    filter: blur(0);
+}
+
+.slide-up {
+    transform: translateY(60px);
+}
+
+.slide-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================= */
+/* ANIMASI DASAR */
+/* ============================= */
+
+.hidden {
+    opacity: 0;
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Perkenalan - Blur In */
+.blur-in {
+    filter: blur(20px);
+    transform: translateY(0);
+}
+
+.blur-in.show {
+    opacity: 1;
+    filter: blur(0);
+}
+
+/* Slide Up */
+.slide-up {
+    transform: translateY(80px);
+}
+
+.slide-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ABOUT ME */
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+.sosmed {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* INSTAGRAM */
+.container.instagram {
+    position: relative;
+    width: 200px;
+    margin: 40px auto;
+    height: 250px;
+}
+
+/* Tombol bawah */
+.container.instagram a {
+    width: 180px;
+    padding: 10px 0;
+    background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+    color: white;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    position: absolute;
+    left: 10px;
+    bottom: 0;
+    border-radius: 5px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Card Icon */
+.icon-instagram {
+    position: absolute;
+    left: 5px;
+    top: 50px;
+    width: 190px;
+    height: 200px;
+    background: white;
+    text-align: center;
+    border-radius: 10px;
+    transition: all 0.8s cubic-bezier(.79,.14,.15,.86);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover Effect */
+.container.instagram:hover > .icon-instagram {
+    top: 15px;
+    transform: scale(1.05);
+}
+
+/* Logo */
+.icon-instagram .fa-instagram {
+    line-height: 200px;
+    font-size: 60px;
+    background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+  /* TIKTOK */
+.container.tiktok {
+    position: relative;
+    width: 200px;
+    margin: 40px auto;
+    height: 250px;
+}
+
+.container.tiktok a {
+    width: 180px;
+    padding: 10px 0;
+    background: #000000;
+    color: white;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    position: absolute;
+    left: 10px;
+    bottom: 0;
+    border-radius: 5px;
+}
+
+.icon-tiktok {
+    position: absolute;
+    left: 5px;
+    top: 50px;
+    width: 190px;
+    height: 200px;
+    background: #111111;
+    text-align: center;
+    border-radius: 10px;
+    transition: all 1s cubic-bezier(.79,.14,.15,.86);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.container.tiktok:hover > .icon-tiktok {
+    top: 15px;
+    transform: scale(1.05);
+}
+
+.icon-tiktok .fa-tiktok {
+    line-height: 200px;
+    font-size: 50px;
+    color: white; 
+}
+
+/* YOUTUBE */
+.container.youtube {
+    position: relative;
+    width: 200px;
+    margin: 40px auto;
+    height: 250px;
+}
+
+.container.youtube a {
+    width: 180px;
+    padding: 10px 0;
+    background: #ff0000;
+    color: white;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    position: absolute;
+    left: 10px;
+    bottom: 0;
+    border-radius: 5px;
+}
+
+.icon-youtube {
+    position: absolute;
+    left: 5px;
+    top: 50px;
+    width: 190px;
+    height: 200px;
+    background: #ffffff;
+    text-align: center;
+    border-radius: 10px;
+    transition: all 1s cubic-bezier(.79,.14,.15,.86);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.container.youtube:hover > .icon-youtube {
+    top: 15px;
+    transform: scale(1.05);
+}
+
+.icon-youtube .fa-youtube {
+    line-height: 200px;
+    font-size: 60px;
+    color: #ff0000; /* warna khas YouTube */
+}
+
+/* ============================= */
+/* ANIMASI SOSMED */
+/* ============================= */
+
+.sosmed {
+  margin: 15vh auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  position: relative;
+}
+
+/* Semua default hidden */
+.container {
+  opacity: 0;
+  transition: all 3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* TikTok (muncul pertama dari bawah) */
+.hidden-center {
+  transform: translateY(120px);
+  filter: blur(15px);
+  z-index: 3;
+}
+
+.hidden-center.show {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Instagram (kiri) */
+.hidden-left {
+  transform: translateX(80px) scale(0.9);
+  filter: blur(20px);
+  z-index: 1;
+}
+
+.hidden-left.show {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  filter: blur(0);
+}
+
+/* YouTube (kanan) */
+.hidden-right {
+  transform: translateX(-80px) scale(0.9);
+  filter: blur(20px);
+  z-index: 1;
+}
+
+.hidden-right.show {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  filter: blur(0);
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .nav-menu {
+        gap: 15px;
+    }
+
+    section {
+        margin: 80px auto;
+    }
+
+    .perkenalan h1 {
+        padding: 25px;
+    }
+
+    .pengertian {
+        padding: 20px;
+    }
+
+    .sosmed {
+        gap: 20px;
+    }
+}

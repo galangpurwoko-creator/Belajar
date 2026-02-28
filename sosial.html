@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galang Purwoko</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="ang.jpeg" alt="Profile Logo">
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="sosial.html" class="active">SOCIAL MEDIA</a></li>
+            <li><a href="hobby.html">HOBBY</a></li>
+        </ul>
+    </nav>
+
+    <!-- Content -->
+    <section class="sosmed">
+        <div class="container instagram hidden-left">
+            <a href="https://www.instagram.com/blueeeeeee_l/">Instagram</a>
+            <div class="icon-instagram">
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+
+        <div class="container tiktok hidden-center">
+            <a href="https://www.tiktok.com/@galangpurwoko134/">TikTok</a>
+            <div class="icon-tiktok">
+                <i class="fab fa-tiktok"></i>
+            </div>
+        </div>
+
+        <div class="container youtube hidden-right">
+            <a href="https://www.youtube.com/@galangpurwoko1726">YouTube</a>
+            <div class="icon-youtube">
+                <i class="fab fa-youtube"></i>
+            </div>
+        </div>
+    </section>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script>
+    const links = document.querySelectorAll(".nav-menu a");
+    
+    links.forEach(link => {
+        link.addEventListener("click", function() {
+            links.forEach(l => l.classList.remove("active"));
+            this.classList.add("active");
+        });
+    });
+    </script>
+    <script>
+    window.addEventListener("load", () => {
+
+        const tiktok = document.querySelector(".hidden-center");
+        const left = document.querySelector(".hidden-left");
+        const right = document.querySelector(".hidden-right");
+
+        // TikTok muncul dulu
+        setTimeout(() => {
+            tiktok.classList.add("show");
+        }, 300);
+
+        // Instagram & YouTube muncul setelahnya
+        setTimeout(() => {
+            left.classList.add("show");
+            right.classList.add("show");
+        }, 900);
+
+    });
+    </script>
+
+</body>
+</html>

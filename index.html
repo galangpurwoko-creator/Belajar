@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galang Purwoko</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="ang.jpeg" alt="Profile Logo">
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active">HOME</a></li>
+            <li><a href="sosial.html">SOCIAL MEDIA</a></li>
+            <li><a href="hobby.html">HOBBY</a></li>
+        </ul>
+    </nav>
+
+    <!-- Content -->
+    <section class="perkenalan hidden blur-in">
+        <h1 class="title">Halo, Saya Galang Purwoko
+            <div class="aurora">
+                <div class="aurora__item"></div>
+                <div class="aurora__item"></div>
+                <div class="aurora__item"></div>
+                <div class="aurora__item"></div>
+            </div>
+        </h1>
+        <p>
+            Saya selalu semangat untuk memiliki rasa ingin tahu tinggi dan selalu
+            ingin belajar hal baru, khususnya dalam bidang teknologi dan pengembangan diri.
+        </p>
+        <a href="aboutme.html" class="btn">Pelajari Lebih Lanjut</a>
+    </section>
+    <section class="saya hidden slide-up">
+        <h2>Singkat Tentang Saya</h2>
+        <p>
+            Saya lahir di Jakarta tepatnya di Provinsi DKI Jakarta kota Jakarta Timur. 
+            Saya adalah seorang fresh graduate dari SMK dengan jurusan Teknik Jaringan dan Komputer, 
+            di sana saya belajar banyak hal tentang ilmu komputer dan ilmu telekomunikasi yang salah 
+            satunya yaitu, bagaimana apa itu komputer dan apa yang disebut dengan 
+            jaringan komputer.
+        </p>
+    </section>
+    <section class="pemahaman hidden slide-up">
+        <h2>Pendapat Pribadi Saya Mengenai Komputer dan Jaringan Komputer</h2>
+        <div class="pengertian hidden blur-in">
+            <h3>Apa Itu Komputer?</h3>
+            <p>
+                Menurut saya, komputer adalah sekumpulan perangkat elektronik yang 
+                bisa memproses, menyimpan, dan mengelola data sesuai dengan instruksi 
+                yang diberikan oleh pengguna.
+            </p>
+        </div>
+        <div class="pengertian hidden blur-in">
+            <h3>Apa Itu Jaringan Komputer?</h3>
+            <p>
+                Sedangkan jaringan komputer adalah 2 atau lebih komputer yang terhubung dalam satu jaringan dan dapat
+                saling berkomunikasi.
+            </p>
+        </div>
+    </section>
+    <section>
+        <div class="visi hidden slide-up">
+            <h2>Visi Saya Dalam Hidup</h2>
+            <p>
+                Selalu menjadi pribadi yang haus akan ilmu pengetahuan
+                terutama pada bidang teknologi dan terus berkembang
+                untuk membangun karir yang bermakna dalam hidup ini 
+                sambil memberikan kontribusi positif kepada 
+                masyarakat.
+            </p>
+        </div>
+    </section>
+    <script>
+    const links = document.querySelectorAll(".nav-menu a");
+    
+    links.forEach(link => {
+        link.addEventListener("click", function() {
+            links.forEach(l => l.classList.remove("active"));
+            this.classList.add("active");
+        });
+    });
+    </script>
+    <script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+            }
+        });
+    }, {
+        threshold: 0.2
+    });
+
+    const hiddenElements = document.querySelectorAll(".hidden");
+    hiddenElements.forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
